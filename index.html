@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Blog App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Signup Form -->
+    <div id="signupPage" class="page">
+        <h2>Signup</h2>
+        <input type="text" id="signupUsername" placeholder="Username">
+        <input type="password" id="signupPassword" placeholder="Password">
+        <button onclick="handleSignup()">Signup</button>
+        <p>Already have an account? <span onclick="showLogin()">Login</span></p>
+        <p id="signupError" class="error"></p>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginPage" class="page hidden">
+        <h2>Login</h2>
+        <input type="text" id="loginUsername" placeholder="Username">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="handleLogin()">Login</button>
+        <p>Don't have an account? <span onclick="showSignup()">Signup</span></p>
+        <p id="loginError" class="error"></p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="page hidden">
+        <h2>Welcome, <span id="currentUser"></span></h2>
+        <button onclick="logout()">Logout</button>
+
+        <h3>Create Blog Post</h3>
+        <input type="text" id="postTitle" placeholder="Post Title">
+        <textarea id="postContent" placeholder="Post Content"></textarea>
+        <button onclick="createPost()">Add Post</button>
+
+        <h3>Your Posts</h3>
+        <div id="postsContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
